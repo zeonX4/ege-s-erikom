@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env*
+.codex-attachments/
+.openai/
+*.log
+*.zip
+*.tar*
+.DS_Store
+Thumbs.db
