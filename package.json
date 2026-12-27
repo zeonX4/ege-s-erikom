@@ -1,0 +1,1 @@
+{"name":"ege-s-erikom","private":true,"scripts":{"build":"node research/build.cjs","test":"node research/test-fipi.cjs"},"devDependencies":{"playwright":"1.66.1"}}

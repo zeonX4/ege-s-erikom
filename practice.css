@@ -1,0 +1,128 @@
+.extras,.contents{margin-top:22px}
+.extras .number{text-align:right}
+.contents .row{padding:14px;border-bottom:1px solid var(--line)}
+#page:has(.practice){max-width:920px;margin-top:22px}
+.practice .toolbar,.entry,.navrow{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.identity{display:flex;flex-direction:column;flex:1}
+.identity b{font-size:20px;line-height:1.2}
+.identity small{opacity:.76}
+.toolbar #time{min-width:0;flex-basis:auto;font-weight:600;letter-spacing:.03em}
+.practice .numbers{display:flex;gap:8px;position:relative;overflow:auto;padding:10px 4px;scrollbar-width:thin;margin:8px -4px;scrollbar-color:var(--line) transparent}
+.practice .numbers button{flex:none;padding:6px;min-width:43px;min-height:44px;position:relative;border-radius:14px;font-variant-numeric:tabular-nums}
+.practice .numbers button[aria-current]{outline:2px solid currentColor;outline-offset:1px}
+.numbers .draft{border-style:dashed;border-color:#dea444}
+.numbers button.wrong,.numbers button.right,.numbers button.recorded{background:rgb(var(--tone)/.16);border-color:rgb(var(--tone)/.62)}
+.wrong{--tone:255 112 121}
+.right{--tone:46 216 160}
+.recorded{--tone:96 167 255}
+.numbers .flagged:after{content:'';position:absolute;top:3px;right:4px;width:7px;height:7px;border-radius:100%;background:#ffa937}
+#page .panel.question{max-width:none;margin:0}
+#page .question h2{margin:5px 0 0;font-size:clamp(20px,2.6cqw,28px)}
+#flag{display:grid;place-items:center;padding:12px}
+#flag[aria-pressed=true]{color:#ffb13f;background:#faba3024}
+.practice .problem{font-size:18px}
+.entry #answer{width:100%;min-width:0;flex:1;background:var(--mist);font-size:17px;resize:vertical}
+#confirmAnswer{padding:12px 24px;font-size:17px;color:#10131d;background:linear-gradient(125deg,#ffffff6b,transparent),rgb(var(--accent));border-color:#ffffff36;box-shadow:inset 0 1px 3px #fffa,0 4px 20px rgb(var(--accent)/.22)}
+#confirmAnswer:disabled{background:rgb(var(--accent)/.13);color:inherit;opacity:1;border-color:rgb(var(--accent)/.5)}
+#feedback{margin:8px 0;font-size:15px;overflow-wrap:anywhere}
+#feedback:is(.recorded,.right,.wrong){border-left:3px solid rgb(var(--tone));padding:8px 12px;border-radius:6px 12px 12px 6px;background:rgb(var(--tone)/.11)}
+#undoDraft{padding:4px 10px;font-size:14px}
+.navrow{margin-top:18px}
+.pad{margin:18px 0 0}
+#reveal details p{padding:0 12px}
+#reveal summary{background:rgb(var(--accent)/.09)}
+#page button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:650px){
+ main,main:has(#home:not([hidden])){width:93%;padding:14px 0 max(22px,env(safe-area-inset-bottom))}
+ #page,#page:has(.practice){margin:14px auto}
+ #page h2{font-size:20px}
+ .extras{margin-top:14px}
+ .extras .number{text-align:left;flex-basis:100%}
+ .contents .row{display:block}
+ .contents small{display:block}
+ .problem{margin:14px 0}
+ .practice .problem{font-size:16px}
+ .question .row small{font-size:12px;letter-spacing:0!important}
+ .entry{gap:7px}
+ .entry #answer,#confirmAnswer{font-size:16px;padding:12px}
+ #feedback{font-size:14px}
+ .attachment{max-width:100%;overflow-wrap:anywhere}
+ .question .row .grow{min-width:120px}
+ .row .grow{overflow-wrap:anywhere}
+ .panel{border-radius:18px}
+ #page form input{font-size:16px;padding:9px}
+}
+#groups .grouphead>button{flex:1;background:none;border:none;box-shadow:none;text-align:left;overflow-wrap:anywhere;min-width:0}
+.prototype{border-top:1px solid var(--line)}
+.prototype label{width:fit-content;margin:6px 0 14px;cursor:pointer}
+.prototype label:has(:checked){background:rgb(var(--accent)/.2)}
+.prototype input{flex-shrink:0}
+#error:not(:empty){padding:0 0 10px}
+.explain{line-height:1.6}
+.given{white-space:pre-wrap}
+
+/* Native questions and worked solutions */
+.problem,.explain,.prototype,.given{line-height:1.62;overflow-wrap:anywhere;min-width:0}
+.problem,.explain,.prototype{font-variant-numeric:lining-nums}
+.problem sup,.explain sup,.prototype sup{line-height:0}
+.problem .attachment,.prototype .attachment{display:block;width:fit-content;margin-top:14px;color:inherit;text-decoration:none}
+.constants{margin-top:16px;font-size:15px}
+.constants summary{width:fit-content;padding:8px 14px}
+.constants div{padding:10px 6px}
+#reveal details,.example{margin-top:12px}
+#reveal details[open]>summary{border-color:rgb(var(--accent)/.55)}
+#page .explain{margin:12px 0;padding:14px 18px;border-radius:18px;background:rgb(var(--accent)/.06)}
+.explain ol{list-style:none;padding:0;margin:0;counter-reset:solution}
+.explain li{position:relative;padding-left:44px;min-height:32px;margin:0;counter-increment:solution}
+.explain li+li{margin-top:16px}
+.explain li:before{content:counter(solution);position:absolute;left:0;top:0;width:30px;height:30px;display:grid;place-items:center;font-size:15px;font-weight:650;background:rgb(var(--accent)/.17);border:1px solid rgb(var(--accent)/.27);border-radius:11px}
+.explain strong+ol{margin-top:12px}
+#page pre{overflow:auto;max-width:100%;margin:12px 0 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--mist);font:15px/1.6 Consolas,monospace;white-space:pre;overflow-wrap:normal;tab-size:4}
+#page pre code{font:inherit}
+@media(max-width:600px){
+ #page .explain{padding:12px;font-size:16px}
+ .explain li{padding-left:34px}
+ .explain li:before{width:24px;height:24px;border-radius:9px;font-size:13px}
+ #page pre{font-size:13px;padding:10px}
+}
+@media print{
+ #print{font-family:"Segoe UI",sans-serif}
+ #print article{line-height:1.45;overflow-wrap:anywhere}
+ #print .attachment{display:block;width:auto;text-align:left;color:black;text-decoration:none}
+ #print li{margin:2mm 0;break-inside:avoid}
+ #print pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.25;font:9pt/1.35 Consolas,monospace}
+ #print h2{break-after:avoid}
+ #print ol{padding-left:7mm}
+}
+
+.diagram{display:block;width:min(100%,360px);height:auto;margin:16px auto;overflow:visible;font:14px "Segoe UI",sans-serif}
+.diagram .axes{stroke-width:1.35}
+.diagram .gridlines{opacity:.17}
+.diagram .plot,.diagram .node{stroke:rgb(var(--accent));stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.diagram .node{fill:var(--panel)}
+.light .diagram .plot,.light .diagram .node{stroke:color-mix(in srgb,rgb(var(--accent)),black 28%)}
+.roads{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
+.matrix{overflow:auto;max-width:100%;margin:16px auto}
+.matrix table{margin:auto;border-collapse:collapse;font-size:clamp(13px,2.7vw,16px);line-height:1.4;font-variant-numeric:tabular-nums}
+.matrix :is(th,td){min-width:2.3em;padding:6px;border:1px solid var(--line);white-space:nowrap;text-align:center}
+.matrix th{background:rgb(var(--accent)/.1)}
+.roads .matrix :is(th,td){padding:4px;min-width:1.9em}
+@media(max-width:470px){
+ .roads{gap:0}
+ .matrix :is(th,td){padding:5px 3px;min-width:1.75em}
+ .roads .matrix :is(th,td){padding:4px 2px;min-width:1.65em}
+}
+@media print{
+ #print .diagram{width:74mm;margin:3mm auto}
+ #print .diagram .node,#print .diagram .plot{stroke:black}
+ #print .diagram .node{fill:white}
+ #print .matrix{overflow:visible;margin:3mm auto}
+ #print .matrix table{font-size:10pt}
+ #print .matrix :is(th,td){padding:2px 4px;border-color:#777}
+}
+
+#page button.copyCode{padding:7px 12px;font-size:14px}
+#page pre.pairs{width:fit-content}
+.entry:has(textarea[rows="5"]){flex-wrap:wrap;align-items:end}
+.entry textarea[rows="5"]{font-variant-numeric:tabular-nums;flex-basis:210px!important;line-height:1.55}
+@media print{#print .copyCode{display:none}#print .example .row{display:block}}
